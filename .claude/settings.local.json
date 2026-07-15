@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter pub *)",
+      "Bash(dart analyze *)",
+      "Bash(dart test *)",
+      "Bash(flutter test *)",
+      "Bash(flutter analyze *)",
+      "Bash(flutter build *)",
+      "Bash(powershell.exe -NoProfile -Command \"Get-Command iexpress.exe -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source\")",
+      "Bash(powershell.exe -NoProfile -Command \"Get-ChildItem -Path build/windows/x64/runner/Release | Select-Object Name,Length\")",
+      "Bash(flutter clean *)",
+      "Bash(cp -r build/windows/x64/runner/Release/* build/qimen_installer/payload/)",
+      "Bash(powershell.exe -NoProfile -Command \"Compress-Archive -Path 'build/qimen_installer/payload/*' -DestinationPath 'build/qimen_installer/src/payload.zip' -Force\")",
+      "Bash(dotnet publish *)",
+      "Bash(iexpress //N //Q build/qimen_installer/src/qimen_setup.sed)",
+      "Bash(powershell.exe -NoProfile -Command \"Get-Item 'build/qimen_installer/QimenSetup.exe' | Select-Object FullName,Length; Get-ChildItem 'build/qimen_installer/payload' | Select-Object Name,Length\")",
+      "Bash(flutter doctor *)",
+      "Bash(powershell.exe -NoProfile -Command \"Get-Item 'build/app/outputs/flutter-apk/app-release.apk' | Select-Object FullName,Length,LastWriteTime\")",
+      "Bash(powershell.exe -NoProfile -Command 'Add-Type -AssemblyName System.Drawing; $icon = [System.Drawing.Icon]::ExtractAssociatedIcon\\(\\(Resolve-Path \"zd5bm-hqsc4-001.ico\"\\)\\); $bitmap = $icon.ToBitmap\\(\\); $bitmap.Save\\(\\(Resolve-Path \"build/msix_assets\"\\).Path + \"\\\\\\\\app_icon.png\", [System.Drawing.Imaging.ImageFormat]::Png\\); $bitmap.Dispose\\(\\); $icon.Dispose\\(\\);')",
+      "Bash(dart run *)",
+      "Bash(powershell.exe -NoProfile -Command 'Add-Type -AssemblyName System.Drawing; $icon = [System.Drawing.Icon]::ExtractAssociatedIcon\\(\\(Resolve-Path \"zd5bm-hqsc4-001.ico\"\\)\\); $bitmap = $icon.ToBitmap\\(\\); $bitmap.Save\\(\\(Resolve-Path \"packaging/msix\"\\).Path + \"\\\\\\\\app_icon.png\", [System.Drawing.Imaging.ImageFormat]::Png\\); $bitmap.Dispose\\(\\); $icon.Dispose\\(\\);')",
+      "Bash(powershell.exe -NoProfile -Command \"Get-Item 'build/msix/qimen.msix' | Select-Object FullName,Length,LastWriteTime\")"
+    ]
+  }
+}
